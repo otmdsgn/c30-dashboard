@@ -218,6 +218,16 @@
     <button class="nav-pill" data-nav="controls" role="tab" aria-selected="false">Controls</button>
   </nav>
 
-  <script type="module" src="./app.js?v=18"></script>
+  <script>
+    window.addEventListener('error', (e) => {
+      const el = document.getElementById('loader-status');
+      if (el) el.textContent = 'ERR: ' + (e.message || 'script error');
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const el = document.getElementById('loader-status');
+      if (el) el.textContent = 'ERR: ' + ((e.reason && e.reason.message) || e.reason || 'promise error');
+    });
+  </script>
+  <script type="module" src="./app.js?v=19"></script>
 </body>
 </html>

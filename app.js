@@ -1223,11 +1223,14 @@ loader.load(
     if (xhr.total) {
       const pct = Math.round((xhr.loaded / xhr.total) * 100);
       loaderStatus.textContent = `Loading 3D model… ${pct}%`;
+    } else if (xhr.loaded) {
+      const mb = (xhr.loaded / 1048576).toFixed(1);
+      loaderStatus.textContent = `Loading 3D model… ${mb} MB`;
     }
   },
   (err) => {
     console.error('Failed to load GLB:', err);
-    loaderStatus.textContent = 'Could not load ./public/models/c30.glb';
+    loaderStatus.textContent = `Load error: ${err?.message || MODEL_URL}`;
   }
 );
 
