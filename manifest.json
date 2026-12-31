@@ -1,0 +1,23 @@
+{
+  "name": "Volvo C30 T5 R-Design",
+  "short_name": "C30 T5",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ECECE8",
+  "theme_color": "#ECECE8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./public/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./public/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
